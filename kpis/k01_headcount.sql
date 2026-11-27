@@ -1,5 +1,3 @@
-
-
 \echo '--- K1.1 Total de empregados (historico) e empregados ativos (CurrentFlag = 1)'
 SELECT COUNT(DISTINCT f.empregado_id)                                   AS total_empregados,
        COUNT(DISTINCT f.empregado_id) FILTER (WHERE e.flag_ativo = 1)   AS empregados_ativos

@@ -1,5 +1,3 @@
-
-
 \echo '--- K5.1 Custo por hora por departamento'
 SELECT d.nome AS departamento,
        COUNT(*) AS empregados,

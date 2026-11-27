@@ -4,12 +4,10 @@ from airflow.sdk import dag, task, get_current_context
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.providers.standard.operators.empty import EmptyOperator
 
-# conexoes 
 ORIGEM = "aw_source"   
 STAGE = "pg_stage"     
 DW = "pg_dw"          
 
-# tabelas de origem (chave do controle de watermark)
 T_EMPREGADO = "HumanResources.Employee"
 T_DEPARTAMENTO = "HumanResources.Department"
 T_HIST_DEP = "HumanResources.EmployeeDepartmentHistory"
@@ -91,7 +89,6 @@ def etl_rh_carga_incremental():
         print(f"Empregados no delta: {len(ids)}")
         return ids
 
-    # extract + load stg 
     @task
     def extrair_empregado(ids):
         colunas = [
@@ -159,7 +156,6 @@ def etl_rh_carga_incremental():
 
     fim_stage = EmptyOperator(task_id="fim_stage")
 
-    #load do dw
     load_d_departamento = SQLExecuteQueryOperator(
         task_id="load_d_departamento", conn_id=DW, sql="sql/load_d_departamento.sql"
     )
@@ -178,7 +174,6 @@ def etl_rh_carga_incremental():
         sql="sql/load_f_empregado_historico.sql",
     )
 
-    # a validacao da carga  
     @task
     def validar_carga():
         pg = _pg(DW)
@@ -271,7 +266,6 @@ def etl_rh_carga_incremental():
 
     fim = EmptyOperator(task_id="fim")
 
-    # a orquestracao das tarefas quee serao executadas
     wm = ler_watermarks()
     ids = identificar_empregados_delta(wm)
 

@@ -1,4 +1,3 @@
-
 \echo '--- K8.1 Resumo'
 WITH ocupacao AS (
     SELECT f.cargo_id, COUNT(*) AS ocupantes

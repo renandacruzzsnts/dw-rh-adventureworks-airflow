@@ -1,5 +1,3 @@
-
-
 \echo '--- K10.1 Media geral de horas de licenca-doenca'
 SELECT ROUND(AVG(f.horas_licenca_doenca), 1) AS media_horas,
        MIN(f.horas_licenca_doenca) AS minimo,

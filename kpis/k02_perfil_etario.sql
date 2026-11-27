@@ -1,6 +1,3 @@
--- K2 - Perfil etario: quando o conhecimento comeca a sair?
--- Idade calculada na data de referencia (parametro da DAG, padrao 31/12/2014).
-
 \echo '--- K2.1 Idade media dos empregados atuais'
 SELECT ROUND(AVG(f.idade_referencia), 1) AS idade_media,
        MIN(f.idade_referencia)           AS idade_minima,

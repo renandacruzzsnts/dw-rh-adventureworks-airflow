@@ -1,4 +1,4 @@
-﻿Resultados dos KPIs - gerado em 22/10/2026 18:58
+﻿Resultados dos KPIs - gerado em 16/11/2026 19:15
 
 ===== k00_validacoes.sql =====
 --- Validacoes cruzadas
@@ -12,7 +12,8 @@
  K2: soma por faixa etaria = empregados atuais              |      290 |    290 | OK
  K4: soma das saidas por departamento = total de saidas     |        6 |      6 | OK
  K5: soma por escalao salarial = empregados atuais          |      290 |    290 | OK
-(8 rows)
+ K7: soma das contratacoes por ano = total de empregados    |      290 |    290 | OK
+(9 rows)
 
 
 ===== k01_headcount.sql =====
@@ -272,42 +273,46 @@
 (16 rows)
 
 
-===== k07_defasagem_salarial.sql =====
---- K7.1 Resumo
- anos_medios_desde_reajuste | maior_defasagem_anos | sem_reajuste_ha_mais_de_4_anos | pct  
-----------------------------+----------------------+--------------------------------+------
-                       5.42 |                 8.50 |                            254 | 87.6
-(1 row)
+===== k07_contratacoes_por_ano.sql =====
+--- K7.1 Contratacoes por ano
+ ano  | contratacoes | pct  | acumulado 
+------+--------------+------+-----------
+ 2006 |            1 |  0.3 |         1
+ 2007 |            6 |  2.1 |         7
+ 2008 |           74 | 25.5 |        81
+ 2009 |          148 | 51.0 |       229
+ 2010 |           38 | 13.1 |       267
+ 2011 |           16 |  5.5 |       283
+ 2012 |            4 |  1.4 |       287
+ 2013 |            3 |  1.0 |       290
+(8 rows)
 
---- K7.2 Distribuicao do tempo desde o ultimo reajuste
- tempo_desde_reajuste | empregados | pct  
-----------------------+------------+------
- 1) Menos de 1 ano    |          1 |  0.3
- 2) 1 a 2 anos        |         11 |  3.8
- 3) 2 a 4 anos        |         24 |  8.3
- 4) 4 anos ou mais    |        254 | 87.6
-(4 rows)
-
---- K7.3 Defasagem por departamento
-        departamento        | empregados | anos_medios | sem_reajuste_ha_mais_de_4_anos 
-----------------------------+------------+-------------+--------------------------------
- Shipping and Receiving     |          6 |        5.99 |                              6
- Human Resources            |          6 |        5.98 |                              6
- Information Services       |         10 |        5.95 |                             10
- Document Control           |          5 |        5.94 |                              5
- Finance                    |         10 |        5.92 |                             10
- Research and Development   |          4 |        5.88 |                              4
- Quality Assurance          |          6 |        5.77 |                              6
- Production                 |        179 |        5.64 |                            171
- Production Control         |          6 |        5.46 |                              5
- Marketing                  |          9 |        5.13 |                              5
- Facilities and Maintenance |          7 |        5.08 |                              7
- Engineering                |          6 |        4.83 |                              4
- Purchasing                 |         12 |        4.74 |                             11
- Tool Design                |          4 |        4.55 |                              3
- Executive                  |          2 |        4.44 |                              1
- Sales                      |         18 |        3.07 |                              0
+--- K7.2 Contratacoes por departamento de contratacao (primeira passagem)
+ departamento_de_contratacao | contratacoes | primeiro_ano | ultimo_ano 
+-----------------------------+--------------+--------------+------------
+ Production                  |          180 |         2006 |       2010
+ Sales                       |           18 |         2011 |       2013
+ Purchasing                  |           12 |         2007 |       2010
+ Finance                     |           11 |         2008 |       2009
+ Information Services        |           10 |         2008 |       2009
+ Marketing                   |            9 |         2007 |       2011
+ Engineering                 |            7 |         2007 |       2011
+ Facilities and Maintenance  |            7 |         2008 |       2010
+ Human Resources             |            6 |         2008 |       2009
+ Quality Assurance           |            6 |         2008 |       2010
+ Shipping and Receiving      |            6 |         2008 |       2009
+ Document Control            |            5 |         2008 |       2009
+ Production Control          |            5 |         2008 |       2009
+ Research and Development    |            4 |         2008 |       2009
+ Tool Design                 |            3 |         2007 |       2010
+ Executive                   |            1 |         2009 |       2009
 (16 rows)
+
+--- K7.3 Primeira e ultima contratacao e tempo sem contratar (referencia 2014-12-31)
+ primeira_contratacao | ultima_contratacao | meses_sem_contratar 
+----------------------+--------------------+---------------------
+ 2006-06-30           | 2013-05-30         |                19.1
+(1 row)
 
 
 ===== k08_cargos_ocupante_unico.sql =====

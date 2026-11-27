@@ -1,5 +1,3 @@
-
-
 \echo '--- K4.1 Saidas de departamento e taxa de atrito'
 SELECT SUM(f.flag_atrito)                                         AS saidas,
        COUNT(*)                                                   AS registros_de_alocacao,

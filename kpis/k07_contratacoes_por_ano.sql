@@ -1,6 +1,3 @@
--- K7 - Contratacoes por ano: a empresa continua contratando?
--- Usa a dimensao de calendario no papel de data de contratacao
--- (f.calendario_contratacao_id). Conta empregados distintos, nao linhas da fato.
 
 \echo '--- K7.1 Contratacoes por ano'
 SELECT c.ano,

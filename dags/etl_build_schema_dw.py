@@ -21,6 +21,7 @@ def etl_build_dw():
     )
 
     # dimensoes
+    
     create_d_calendario = SQLExecuteQueryOperator(
         task_id="create_d_calendario", conn_id="pg_dw", sql="sql/dw_d_calendario.sql"
     )
@@ -51,14 +52,13 @@ def etl_build_dw():
         task_id="seed_d_faixa_etaria", conn_id="pg_dw", sql="sql/dw_seed_d_faixa_etaria.sql"
     )
 
-    # controle da carga incremental
+
     create_controle_etl = SQLExecuteQueryOperator(
         task_id="create_controle_etl", conn_id="pg_dw", sql="sql/dw_controle_etl.sql"
     )
 
     dummy_operation = EmptyOperator(task_id="dummy_operation")
 
-    # fato
     create_f_empregado_historico = SQLExecuteQueryOperator(
         task_id="create_f_empregado_historico",
         conn_id="pg_dw",

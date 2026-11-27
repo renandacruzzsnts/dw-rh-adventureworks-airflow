@@ -1,5 +1,3 @@
--- K6 - Equidade salarial: a remuneracao e justa entre generos?
--- A comparacao confiavel e dentro do mesmo cargo (K6.2).
 
 \echo '--- K6.1 Composicao e remuneracao por genero'
 SELECT e.genero,

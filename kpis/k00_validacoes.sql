@@ -1,5 +1,3 @@
--- Validacoes cruzadas: as somas dos KPIs precisam bater com os totais.
--- Valores esperados (296, 290 e 6) vem do profiling da origem sem alteracoes.
 \echo '--- Validacoes cruzadas'
 WITH base AS (
     SELECT * FROM dw.f_empregado_historico WHERE flag_registro_atual = 1
